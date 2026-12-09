@@ -22,7 +22,7 @@ const quickAnswer = `The standard squad is up to ${squadLimit.value} Operators i
   route={route}
   question="What is the maximum squad size in Zero Company?"
   answer={quickAnswer}
-  answerDetail="Certain missions let you control extra characters. HQ upgrades expand your roster, while the standard combat squad still tops out at four."
+  answerDetail="Certain missions let you control extra characters. That is a mission exception, not a larger permanent standard squad."
   verifiedDate={verifiedDate}
   evidence="EA official Zero Company Q&A"
   boundary="These limits come from EA's July 21, 2026 pre-launch Q&A, rechecked on September 8. They are not a new launch-build test. Certain missions can add controllable characters beyond the standard squad limit."
@@ -33,13 +33,22 @@ const quickAnswer = `The standard squad is up to ${squadLimit.value} Operators i
     { label: 'Understand difficulty and permadeath', href: '/guides/difficulty-permadeath/' },
   ]}
 >
-  <h2>Combat squad size vs. HQ roster capacity</h2>
+  <h2>Which limit are you looking at?</h2>
   <dl>
     <div><dt>Standard combat squad</dt><dd>Up to {squadLimit.value} Operators</dd></div>
-    <div><dt>HQ capacity</dt><dd>Up to {hqLimit.value} Operators</dd></div>
     <div><dt>Starting HQ capacity</dt><dd>A maximum of {startingLimit.value} Operators</dd></div>
+    <div><dt>Expanded HQ capacity</dt><dd>Up to {hqLimit.value} Operators</dd></div>
+    <div><dt>Mission-specific extras</dt><dd>Possible in certain missions, beyond the standard squad limit</dd></div>
     <div><dt>{hawksRule.label}</dt><dd>{hawksRule.value}</dd></div>
   </dl>
+  <h2>Use this check when the number is not four</h2>
+  <ol>
+    <li><strong>Check the screen context.</strong> Deployment slots refer to the combat squad; the HQ roster is the larger pool you select from.</li>
+    <li><strong>If you are at HQ, use the roster limits.</strong> The cited Q&A says capacity starts at {startingLimit.value} and can grow to {hqLimit.value}.</li>
+    <li><strong>If you are already in a mission, check for a mission exception.</strong> Certain missions can add controllable characters beyond the normal deployment limit.</li>
+    <li><strong>Check the mission type before changing Hawks.</strong> The cited Q&A requires Hawks in story missions but permits any Operator combination in skirmish missions.</li>
+  </ol>
+  <p>The official answer does not document how many extra characters each affected mission adds, or identify every mission where the exception applies.</p>
   <h2>Can you increase squad size?</h2>
   <p>You can increase how many Operators your HQ roster can hold. That is different from increasing the standard combat squad: the Q&A still describes a limit of {squadLimit.value} deployed Operators. A larger roster gives you more Operators to choose from, not {hqLimit.value} regular deployment slots.</p>
   <h2>How does HQ roster capacity increase?</h2>

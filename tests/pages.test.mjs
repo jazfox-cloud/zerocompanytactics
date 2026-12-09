@@ -81,6 +81,10 @@ test('squad-size guide keeps HQ, starting roster, deployed squad, and Hawks scop
   assert.match(page, /startingLimit\.value/);
   assert.match(page, /squadLimit\.value/);
   assert.match(page, /Certain missions can add controllable characters/);
+  assert.match(page, /Which limit are you looking at\?/);
+  assert.match(page, /Use this check when the number is not four/);
+  assert.match(page, /mission exception, not a larger permanent standard squad/i);
+  assert.match(page, /does not document how many extra characters/i);
   assert.doesNotMatch(page, /unlimited|always exactly four/i);
   assert.match(routes, /Compare Zero Company's four-Operator combat squad with its seven-slot starting roster and 20-Operator HQ cap, including upgrades and mission exceptions\./);
 });
