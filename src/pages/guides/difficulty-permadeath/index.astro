@@ -5,31 +5,44 @@ import { getFacts, getSources, getVerificationDate } from '../../../data/selecto
 
 const route = getRoute('difficulty-permadeath');
 if (!route) throw new Error('Missing difficulty and permadeath route configuration');
-const [permadeath, threshold] = getFacts(['fact:permadeath-toggle', 'fact:standard-injury-threshold']);
-const sources = getSources([...new Set([...permadeath.sourceIds, ...threshold.sourceIds])]);
-const verifiedDate = getVerificationDate([permadeath, threshold, ...sources]);
-const quickAnswer = `Permadeath is ${String(permadeath.value).toLowerCase()} On standard difficulty, the documented permanent-death threshold is ${String(threshold.value).toLowerCase()}.`;
+const displayedFacts = getFacts([
+  'fact:permadeath-toggle',
+  'fact:standard-injury-threshold',
+  'fact:campaign-modifiers-entry',
+  'fact:patch-1-2-instant-death',
+  'fact:patch-1-2-two-strikes',
+  'fact:patch-1-2-three-strikes',
+]);
+const [permadeath, threshold, modifierEntry, ...injuryRules] = displayedFacts;
+const sources = getSources([...new Set(displayedFacts.flatMap((fact) => fact.sourceIds))]);
+const verifiedDate = getVerificationDate([...displayedFacts, ...sources]);
+const quickAnswer = `Yes, according to EA's July 21, 2026 pre-launch Q&A. Permadeath is ${String(permadeath.value).toLowerCase()}`;
 ---
 
 <AnswerPage
   route={route}
   question="Can you turn off permadeath in Zero Company?"
   answer={quickAnswer}
-  answerDetail="The setting and the standard-difficulty threshold are separate facts from two first-party records."
+  answerDetail="For a new campaign in patch 1.2, EA documents separate settings that control when Injuries can lead to death."
   verifiedDate={verifiedDate}
-  evidence="EA official Q&A and official gameplay deep dive"
-  boundary="The published records establish the toggle and the standard-difficulty threshold. Injury rules and consequences for other difficulty levels remain unverified."
+  evidence="EA pre-launch Q&A and gameplay deep dive, plus official patch 1.2 notes (October 15, 2026)"
+  boundary="No hands-on gameplay verification. The patch notes describe new-campaign modifiers. They do not explain how the original permadeath toggle interacts with each modifier."
   sources={sources}
   related={[
     { label: 'Compare classes and Specializations', href: '/classes/' },
     { label: 'Check squad size and Operator limits', href: '/guides/squad-size-operators/' },
   ]}
 >
-  <h2>What the official sources establish</h2>
+  <h2>Where to set injury limits in patch 1.2</h2>
+  <p>{modifierEntry.value}</p>
+  <p>If you're setting up a fresh run, find <strong>Modify Injury Limits</strong> in those options and compare the three choices below. The patch notes describe this setup only at the start of a new campaign.</p>
+  <h2>Which rule can make the next defeat fatal?</h2>
   <dl>
-    <div><dt>{permadeath.label}</dt><dd>{permadeath.value}</dd></div>
-    <div><dt>{threshold.label}</dt><dd>{threshold.value}</dd></div>
+    {injuryRules.map((rule) => (
+      <div><dt>{rule.label}</dt><dd>{rule.value}{rule.boundary && <p>{rule.boundary}</p>}</dd></div>
+    ))}
   </dl>
-  <h2>What is not confirmed here</h2>
-  <p>The official records used for this page do not establish how every difficulty setting changes Injury accumulation or whether other campaign modifiers alter the threshold. Those details need launch-build testing before publication.</p>
+  <p>Check <strong>Add Risk of Death</strong> separately when choosing your campaign rules. The patch notes list optional chances of death on defeat under that setting.</p>
+  <h2>What the pre-launch guides covered</h2>
+  <p>EA's pre-launch gameplay overview reported <strong>{String(threshold.value).toLowerCase()}</strong> as the original permanent-death threshold on Standard. Use the versioned comparison above when interpreting the injury-limit choices documented for 1.2.</p>
 </AnswerPage>

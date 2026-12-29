@@ -62,7 +62,11 @@ test('difficulty guide answers the documented permadeath question and names its 
   assert.match(page, /fact:standard-injury-threshold/);
   assert.match(page, /permadeath\.value/);
   assert.match(page, /threshold\.value/);
-  assert.match(page, /other difficulty levels remain unverified/i);
+  assert.match(page, /fact:campaign-modifiers-entry/);
+  assert.match(page, /fact:patch-1-2-instant-death/);
+  assert.match(page, /fact:patch-1-2-two-strikes/);
+  assert.match(page, /fact:patch-1-2-three-strikes/);
+  assert.match(page, /no hands-on gameplay verification/i);
   assert.match(template, /VerificationPanel/);
   assert.match(template, /SourceList/);
   assert.match(template, /RelatedLinks/);

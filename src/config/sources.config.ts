@@ -32,6 +32,16 @@ export const sources: SourceRecord[] = [
     editorialJudgment: false,
   },
   {
+    id: 'source:official-patch-1-2',
+    label: 'Electronic Arts — Star Wars Zero Company 1.2 Patch Notes',
+    url: 'https://www.ea.com/games/starwars/zero-company/news/patch-notes-1-2',
+    evidenceClass: 'OFFICIAL',
+    gameVersion: 'Patch 1.2, 2026-10-15',
+    lastVerified: '2026-12-14',
+    publicAllowed: true,
+    editorialJudgment: false,
+  },
+  {
     id: 'source:ea-help-platforms',
     label: 'EA Help — platforms and PC requirements guide',
     url: 'https://help.ea.com/en/articles/star-wars/zero-company/platforms-pc-requirements-guide/',

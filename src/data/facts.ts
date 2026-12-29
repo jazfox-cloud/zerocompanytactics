@@ -2,6 +2,7 @@ import type { FactRecord } from '../config/schema.ts';
 
 const deepDive = ['source:official-gameplay-deep-dive'];
 const officialQa = ['source:official-q-and-a'];
+const patch12 = ['source:official-patch-1-2'];
 const deepDiveBoundary = 'The official deep-dive article says development details were subject to change; launch-build confirmation remains pending.';
 
 export const facts: FactRecord[] = [
@@ -119,5 +120,31 @@ export const facts: FactRecord[] = [
   {
     id: 'fact:standard-injury-threshold', label: 'Standard-difficulty permanent-death threshold', value: 'Three accumulated Injuries', required: true,
     sourceIds: deepDive, evidenceClass: 'OFFICIAL', gameVersion: 'Official pre-launch deep dive', lastVerified: '2026-08-27', publicAllowed: true, editorialJudgment: false, consumers: ['difficulty-permadeath'], boundary: deepDiveBoundary,
+  },
+  {
+    id: 'fact:campaign-modifiers-entry', label: 'Campaign Modifiers',
+    value: 'When starting a new campaign, open Difficulty Settings and choose Additional Campaign Options. These settings are available at any difficulty and take effect after the tutorial.',
+    required: true, sourceIds: patch12, evidenceClass: 'OFFICIAL', gameVersion: 'Patch 1.2, 2026-10-15',
+    lastVerified: '2026-12-14', publicAllowed: true, editorialJudgment: false, consumers: ['difficulty-permadeath'],
+  },
+  {
+    id: 'fact:patch-1-2-instant-death', label: 'Instant Death',
+    value: 'A defeat in tactical combat can be fatal from the first downing, even for an uninjured Operator.',
+    required: true, sourceIds: patch12, evidenceClass: 'OFFICIAL', gameVersion: 'Patch 1.2, 2026-10-15',
+    lastVerified: '2026-12-14', publicAllowed: true, editorialJudgment: false, consumers: ['difficulty-permadeath'],
+    boundary: 'Trick can survive his first defeat in a mission under this setting. Injuries from Galaxy Map Operations do not trigger Instant Death.',
+  },
+  {
+    id: 'fact:patch-1-2-two-strikes', label: 'Two Strikes',
+    value: 'A tactical defeat is fatal once the Operator already has at least one Injury.',
+    required: true, sourceIds: patch12, evidenceClass: 'OFFICIAL', gameVersion: 'Patch 1.2, 2026-10-15',
+    lastVerified: '2026-12-14', publicAllowed: true, editorialJudgment: false, consumers: ['difficulty-permadeath'],
+    boundary: 'An Injury sustained in an Operation does not itself trigger death under this rule.',
+  },
+  {
+    id: 'fact:patch-1-2-three-strikes', label: 'Three Strikes (default)',
+    value: 'Under the default injury limit, an Operator with two existing Injuries dies if defeated in tactical combat.',
+    required: true, sourceIds: patch12, evidenceClass: 'OFFICIAL', gameVersion: 'Patch 1.2, 2026-10-15',
+    lastVerified: '2026-12-14', publicAllowed: true, editorialJudgment: false, consumers: ['difficulty-permadeath'],
   },
 ];
