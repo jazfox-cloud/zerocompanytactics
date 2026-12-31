@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { articleModified, articleSchema } from '../data/article-metadata.ts';
 import Breadcrumbs from '../components/content/Breadcrumbs.astro';
 import QuickAnswer from '../components/content/QuickAnswer.astro';
 import RelatedLinks from '../components/content/RelatedLinks.astro';
@@ -22,10 +23,10 @@ interface Props {
 const { route, question, answer, answerDetail, verifiedDate, evidence, boundary, sources, related } = Astro.props;
 ---
 
-<BaseLayout title={route.title} description={route.description} path={route.path} noindex={!route.published}>
+<BaseLayout title={route.title} description={route.description} path={route.path} schema={articleSchema(route)} noindex={!route.published}>
   <article class="shell article">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: route.title }]} />
-    <header><p class="eyebrow">Verified answer</p><h1>{question}</h1><p>Officially documented mechanics, with version and uncertainty kept visible.</p></header>
+    <header><p class="eyebrow">Verified answer</p><h1>{question}</h1><p>Officially documented mechanics, with version and uncertainty kept visible.</p><p class="page-updated">Page updated <time datetime={articleModified[route.path]}>{articleModified[route.path]}</time></p></header>
     <QuickAnswer title={answer}><p>{answerDetail}</p></QuickAnswer>
     <div class="body"><slot /></div>
     <VerificationPanel date={verifiedDate} evidence={evidence} boundary={boundary} />

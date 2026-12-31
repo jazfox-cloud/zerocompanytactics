@@ -9,6 +9,7 @@ const identityRules = [
   { label: 'production analytics id', pattern: /\bG-[A-Z0-9]{6,}\b/g },
 ];
 const allowedHosts = new Set([
+  'schema.org', // Article JSON-LD vocabulary, not an external content source.
   'zerocompanytactics.com',
   'www.ea.com',
   'help.ea.com',
